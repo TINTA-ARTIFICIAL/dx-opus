@@ -22,9 +22,9 @@ Configura por única vez el `EDITOR_CONFIG` de un editor en el modelo de plugin.
 
 `_system/resources/AUTO_SAVE_CONFIG.yaml` (sección `EDITOR.EDITOR_CONFIG`) ya declara `folder: "_editor/config"`, `unique: true`, `scope: "global"` para este artefacto — es la fuente única de verdad para su naming y unicidad, no la reproduzcas aquí. (Ruta relativa a la carpeta de trabajo — ver PASO 2 sobre cómo llega ahí una copia local de ese YAML.)
 
-Esa entrada se escribió para el modelo anterior (Apps Script/Drive), donde la ruta completa era `D-X-OPUS/_editor/config/EDITOR_CONFIG.md` con `D-X-OPUS/` como raíz de Drive (ver "Ubicación" en `_system/templates/TEMPLATE_EDITOR_CONFIG.md`). En el modelo de plugin, `_system/SPEC_PLUGIN_ARCHITECTURE.md` §8 fija que **la raíz del plugin es la raíz de este repositorio**. Aplicando ese mismo criterio aquí — igual que `new-project` (S6-02) crea `projects/{project_code}_{project_name}/` directamente en la raíz del repo — el `folder: "_editor/config"` de `AUTO_SAVE_CONFIG.yaml` se resuelve **relativo a la raíz del repo/plugin**, no relativo a ninguna carpeta de Drive.
+Todas las rutas de datos del editor (`_editor/`, `projects/`, `_system/` sembrado) son relativas a la **carpeta de trabajo del editor**, la que ha conectado a la sesión. **Nunca escribas datos del editor dentro del directorio del plugin** (`${CLAUDE_PLUGIN_ROOT}`): una actualización lo reemplaza entero y se perderían. Si no hay carpeta de trabajo conectada, pídela antes de escribir nada.
 
-**Ruta resultante y vinculante para esta skill: `_editor/config/EDITOR_CONFIG.md`** (ruta relativa a la raíz del repo). Es un dato global del editor, no de un proyecto — no vive dentro de `projects/`.
+**Ruta resultante y vinculante para esta skill: `_editor/config/EDITOR_CONFIG.md`** (relativa a la carpeta de trabajo). Es un dato global del editor, no de un proyecto — no vive dentro de `projects/`.
 
 ## PASO 1: Detectar si ya existe EDITOR_CONFIG
 
@@ -50,7 +50,7 @@ Esto es una copia de arranque, no una sincronización continua: si `AUTO_SAVE_CO
 
 Comprueba, de forma independiente para cada uno (uno puede existir sin el otro si un arranque anterior falló a medias):
 
-1. **`_system/resources/AUTO_SAVE_CONFIG.yaml`** (relativo a la carpeta de trabajo, es decir, a la raíz del repo — mismo criterio de resolución que `_editor/config`):
+1. **`_system/resources/AUTO_SAVE_CONFIG.yaml`** (relativo a la carpeta de trabajo — mismo criterio de resolución que `_editor/config`):
    - Si **ya existe**: no lo sobrescribas en silencio. No lo toques ni compares versión — eso es la deuda anotada arriba. Simplemente anótalo para el resumen final.
    - Si **no existe**: crea la carpeta `_system/resources/` si hace falta y copia ahí el contenido íntegro y sin modificar de `${CLAUDE_PLUGIN_ROOT}/_system/resources/AUTO_SAVE_CONFIG.yaml`.
 2. **`_system/templates/*`** (relativo a la carpeta de trabajo):

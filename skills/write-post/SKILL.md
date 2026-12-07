@@ -73,20 +73,14 @@ No new structures.
   the S9-03 move into `shared-writing`; these two were intentionally left out of that list
   and were not moved.
 
-## Integrity hook — research prerequisite before the final draft
+## Research prerequisite before the final draft
 
-Writes/edits that produce a `POST_DRAFT` (the final post draft, via
-`PROMPT_WRITE_POST`) are additionally governed by the `PreToolUse` hook
-declared in `hooks/hooks.json`. That hook checks, before the write is
-applied, whether research evidence exists (shared in `R_research/` or
-post-specific in `WP_writing_post/` — see
-`_system/resources/AUTO_SAVE_CONFIG.yaml` for the dual scope) or whether the
-editor already gave an explicit, recorded skip decision (`research_skipped:
-true`, per `PROMPT_POST_BRIEF.md` PASO 3B). This skill does not duplicate
-that logic — it only points to where the checkpoint (PASO 3B) and its
-structural enforcement (the hook) live. Both are complementary: the prompt
-guides the conversation, the hook is the last line of defense if that
-guidance gets bypassed.
+The checkpoint is `PROMPT_POST_BRIEF.md` PASO 3B: if there is no research, ask
+the editor, and if they choose to skip it, record `research_skipped: true`
+plus their reason in a file inside that post's folder. As a safety net, the
+plugin asks for confirmation when a **new** draft (`*_WP_POST_*`) is about to
+be created and it finds neither a deep dive or report on disk (shared in
+`R_research/` or in the post folder) nor that recorded skip.
 
 ## Out of scope
 

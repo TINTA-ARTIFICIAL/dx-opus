@@ -47,12 +47,10 @@ the single source of truth and are updated independently of this skill:
    to `RESOURCE_SOURCE_AUTHORITY.md` or `RESOURCE_CLAIM_VALIDATION.md`, follow
    the procedures documented in that file's own `CANONICAL UPDATE SCHEMA`
    section — do not invent an update format here.
-3. Writes to `RESOURCE_SOURCE_AUTHORITY.md` and `RESOURCE_CLAIM_VALIDATION.md`
-   are additionally governed by the `PreToolUse` hook declared in
-   `hooks/hooks.json`, which checks proposed edits against each file's
-   `CANONICAL UPDATE SCHEMA` before they are applied. This skill does not
-   duplicate that logic — it only points to where the schema and the
-   enforcement mechanism live.
+3. These resources ship **inside the plugin**: any edit to them is lost on the
+   next plugin update. Never edit them in an installed plugin. Present the
+   proposed update to the editor and, if they approve it, save it as a note in
+   the project's `R_research/` folder in their working folder.
 
 ## Out of scope
 

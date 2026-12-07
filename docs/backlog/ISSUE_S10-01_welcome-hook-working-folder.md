@@ -4,13 +4,13 @@ title: El hook de bienvenida debe buscar EDITOR_CONFIG en la carpeta de trabajo,
 type: fix
 subsystem: SYSTEM
 sprint: 10
-status: TODO
+status: DONE
 priority: P1
 depends_on: []
 blocks: []
 assignee: null
-started: null
-completed: null
+started: 2026-12-07
+completed: 2026-12-07
 branch: null
 ---
 
@@ -59,4 +59,6 @@ Ninguna nueva.
 
 ## Estado de revisión
 
-PENDIENTE — esperando confirmación del editor sobre el diseño del caso 3 (mensaje neutro delegando la comprobación en Claude).
+Aprobado: 2026-12-07
+
+**Diseño final (aprobado por el editor 2026-12-07), sustituye al de arriba donde difiera:** `SessionStart` solo con matcher `startup`; el script calla salvo en una carpeta D-X-OPUS (`_editor/` o `projects/*/config/PROJECT_CONFIG.md`) sin configuración rellenada. Una carpeta vacía ya no recibe bienvenida. La nota de S9-09 sobre el primer mensaje se retira con el mensaje antiguo. Pruebas automáticas: 6/6. Pendiente de confirmación en sesión real.

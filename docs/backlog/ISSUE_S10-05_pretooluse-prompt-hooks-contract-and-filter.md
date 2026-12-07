@@ -4,13 +4,13 @@ title: Hooks PreToolUse de tipo prompt — respetar el contrato de respuesta rea
 type: fix
 subsystem: SYSTEM
 sprint: 10
-status: TODO
+status: DONE
 priority: P0
 depends_on: []
 blocks: []
 assignee: null
-started: null
-completed: null
+started: 2026-12-07
+completed: 2026-12-07
 branch: null
 ---
 
@@ -73,4 +73,6 @@ El sandbox de desarrollo no tiene sesión autenticada, así que los hooks `promp
 
 ## Estado de revisión
 
-PENDIENTE — esperando confirmación del editor sobre: `continueOnBlock` + `reason` al editor como sustituto de `ask_user`, `if` en lugar del hook `command` propuesto, y si se publica una v0.4.1 que retire los hooks mientras tanto.
+Aprobado: 2026-12-07
+
+**Diseño final (aprobado por el editor 2026-12-07), sustituye al de arriba:** se retiran los tres hooks `prompt` y se añade un único hook `command` (`hooks/scripts/guard-artifacts.sh`). Pregunta solo al crear un `*_R_REPORT_*` nuevo, o un `*_WP_POST_*` nuevo sin investigación ni `research_skipped: true`. La guardia SAH/CVC sale del plugin. Se descartan `if`, `continueOnBlock` y los hooks de frontmatter (estos persisten hasta salir de la conversación). Pruebas automáticas: 19/19. Pendiente de confirmar en Cowork que la pregunta se muestra.

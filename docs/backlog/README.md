@@ -115,11 +115,11 @@ Origen: reporte de bugs del editor tras varios días de uso real (sesión 2026-1
 
 | ID | Título | Prioridad | Status | Depende de |
 |---|---|---|---|---|
-| S10-01 | El hook de bienvenida busca `EDITOR_CONFIG` en la carpeta de trabajo, no en la raíz del plugin | P1 | TODO (pendiente de aprobación) | — |
+| S10-01 | El hook de bienvenida busca `EDITOR_CONFIG` en la carpeta de trabajo, no en la raíz del plugin | P1 | DONE (v0.4.1) | — |
 | S10-02 | `new-project` registra el proyecto creado en `EDITOR_CONFIG.md` | P1 | TODO (pendiente de aprobación) | — |
 | S10-03 | Registrar en `EDITOR_CONFIG.md` los proyectos ya existentes | P2 | TODO (pendiente de aprobación) | S10-02 |
 | S10-04 | Documentar la semántica de `template`/`prefix` en `AUTO_SAVE_CONFIG.yaml` | P3 | TODO (pendiente de aprobación) | — |
-| S10-05 | Hooks `PreToolUse` de tipo prompt: contrato de respuesta real y filtro por ruta | P0 | TODO (pendiente de aprobación) | — |
+| S10-05 | Hooks `PreToolUse` de tipo prompt: contrato de respuesta real y filtro por ruta | P0 | DONE (v0.4.1) | — |
 
 **Verificación del reporte (2026-10-03):**
 - *Hook busca en la carpeta equivocada* → **confirmado** (`session-welcome.sh:42`). → S10-01. El hook sí se dispara en instalación real: efecto del fix de S9-10.

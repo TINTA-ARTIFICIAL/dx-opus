@@ -21,9 +21,9 @@ No es lo mismo que `setup` (S6-03): esa skill configura el `EDITOR_CONFIG` (dato
 
 `_system/resources/AUTO_SAVE_CONFIG.yaml` (sección `EDITOR.EDITOR_PROFILE`) ya declara `folder: "_editor/profiles"`, `template: "EDITOR_PROFILE_{editor_name}.md"`, `scope: "global"` para este artefacto — es la fuente única de verdad para su naming, no la reproduzcas aquí.
 
-Igual que `setup` (S6-03) resolvió `_editor/config` como relativo a la raíz del plugin (`_system/SPEC_PLUGIN_ARCHITECTURE.md` §8: la raíz del plugin es la raíz de este repositorio), aplica el mismo criterio aquí: `folder: "_editor/profiles"` se resuelve **relativo a la raíz del repo/plugin**, no relativo a ninguna carpeta de Drive del modelo anterior.
+Todas las rutas de datos del editor (`_editor/`, `projects/`, `_system/` sembrado) son relativas a la **carpeta de trabajo del editor**, la que ha conectado a la sesión. **Nunca escribas datos del editor dentro del directorio del plugin** (`${CLAUDE_PLUGIN_ROOT}`): una actualización lo reemplaza entero y se perderían. Si no hay carpeta de trabajo conectada, pídela antes de escribir nada.
 
-**Ruta resultante y vinculante para esta skill: `_editor/profiles/EDITOR_PROFILE_{editor_name}.md`** (ruta relativa a la raíz del repo, con `{editor_name}` sustituido por el nombre del editor). Es un dato global del editor, no de un proyecto — no vive dentro de `projects/`.
+**Ruta resultante y vinculante para esta skill: `_editor/profiles/EDITOR_PROFILE_{editor_name}.md`** (relativa a la carpeta de trabajo, con `{editor_name}` sustituido por el nombre del editor). Es un dato global del editor, no de un proyecto — no vive dentro de `projects/`.
 
 ## PASO 1: Identificar al editor
 

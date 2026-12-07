@@ -48,10 +48,8 @@ their content into this file:
   updates to the source authority hierarchy and claim validation criteria
   for the current topic. Do not read those resources by path directly —
   invoke the `knowledge-base` skill (S6-04) instead (see "Delegate to
-  knowledge-base" below). Writes to those resources are additionally
-  governed by the `PreToolUse` hook declared in `hooks/hooks.json` (S6-04)
-  — see the `knowledge-base` skill for details, this skill does not
-  duplicate that logic.
+  knowledge-base" below). Approved updates are saved in the working folder,
+  never inside the plugin — see the `knowledge-base` skill.
 - `${CLAUDE_PLUGIN_ROOT}/skills/research/GUIDE_ANNOTATION_PHASE3.md` — Fase 3. Guides the editor (manual,
   no AI execution) through annotating REFERENCE_SUMMARY and RESEARCH_PLAN
   with TASK/LINE/COMMENT flags before deep research begins.
@@ -79,14 +77,11 @@ its own `CANONICAL UPDATE SCHEMA`, and returns the result.
 
 `${CLAUDE_PLUGIN_ROOT}/skills/research/PROMPT_EXECUTE_RESEARCH_PLAN.md` section "1.2 Prerequisites"
 states in prose that it must not proceed without editor-approved
-RESEARCH_PLAN_DETAILED and WRITING_INSTRUCTIONS_ADAPTED. That prerequisite is
-additionally enforced by a `PreToolUse` hook declared in `hooks/hooks.json`:
-before any write/edit that produces a RESEARCH_REPORT via
-`PROMPT_EXECUTE_RESEARCH_PLAN`, the hook checks the conversation for explicit
-evidence that the editor already reviewed and approved both documents, and
-asks the user (`ask_user`) if that evidence is missing, instead of assuming
-consent. This skill does not duplicate that check — it only points to where
-it lives.
+RESEARCH_PLAN_DETAILED and WRITING_INSTRUCTIONS_ADAPTED. Honor it: do not
+execute the plan until the editor has explicitly approved both documents. As a
+reminder only, the plugin asks for confirmation when a **new** report file
+(`*_R_REPORT_*`) is about to be created; that prompt cannot see the
+conversation and does not replace this checkpoint.
 
 ## Out of scope
 

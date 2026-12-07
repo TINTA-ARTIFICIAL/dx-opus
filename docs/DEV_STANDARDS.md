@@ -2,10 +2,10 @@
 id:          DEV_STANDARDS
 type:        SCHEMA
 subsystem:   SYSTEM
-version:     1.3
+version:     1.4
 status:      ACTIVE
 created:     2026-09-03
-updated:     2026-09-10
+updated:     2026-12-07
 owner_chat:  system-architecture
 ---
 
@@ -17,6 +17,7 @@ owner_chat:  system-architecture
 | v1.1 | 2026-09-10 | system-architecture | §4: exige el prefijo `${CLAUDE_PLUGIN_ROOT}/` en toda ruta fuera de la propia carpeta de la skill — hallazgo real de instalación (Sprint 8, ticket S8-08) que bloqueaba la ejecución de todas las skills en un plugin instalado. |
 | v1.2 | 2026-09-10 | system-architecture | §4 reescrito tras Sprint 9: sustituye la regla "nunca mover" por el patrón real aplicado (S9-01/02/03/04) — contenido exclusivo se mueve dentro de `skills/{nombre}/`, contenido compartido se delega invocando la skill dueña, datos de referencia puros se siembran en la carpeta de trabajo del editor. |
 | v1.3 | 2026-09-10 | system-architecture | Nueva §6 (renumera 6→11 a 7→11): al hablar con el editor, nombrar la tarea en lenguaje llano, no el identificador interno del artefacto (`WRITING_CONTEXT`, `POST_SEED`, etc.) — hallazgo de la primera instalación real funcionando de punta a punta (Sprint 9, v0.4.0), ver ticket S9-11. |
+| v1.4 | 2026-12-07 | system-architecture | §8 reescrita: hooks `command` deterministas y silenciosos por defecto (S10-01, S10-05). |
 
 ---
 
@@ -107,9 +108,13 @@ Si tu ticket implica que la skill podría continuar sola hacia otro paso del wor
 
 ## 8. Hooks
 
-- Prefiere hooks **prompt-based** (`type: "prompt"`) cuando la decisión requiere juicio (¿esta edición toca una sección protegida?). Usa **command-based** (`type: "command"`) solo para checks deterministas que no requieren interpretación.
-- Nunca hardcodees rutas absolutas — usa `${CLAUDE_PLUGIN_ROOT}`.
-- Un hook `PreToolUse` con matcher `Write|Edit` se dispara para **cualquier** escritura de la sesión, no solo las relacionadas con tu ticket. El prompt del hook debe comprobar explícitamente la ruta del archivo objetivo (viene en `$TOOL_INPUT`) y solo bloquear/preguntar cuando corresponda — `approve` en cualquier otro caso. Un hook que bloquea de más es tan grave como uno que no protege nada.
+Reescrito tras los bugs de uso real de v0.4.0 (S10-05, S10-01).
+
+- **Un hook del plugin se ejecuta en todas las sesiones con el plugin habilitado**, también en proyectos ajenos. Por defecto calla; solo actúa cuando reconoce sin ambigüedad una ruta propia de D-X-OPUS.
+- **Usa hooks `command` deterministas.** No uses hooks `prompt` sobre `Write|Edit`: lanzan un modelo en cada escritura, clasifican por contenido y no ven la conversación (inferido de la guía oficial).
+- Una confirmación al editor es `permissionDecision: "ask"`; no decidir nada es salir con 0 sin salida. Ante un error, el script calla (nunca bloquea).
+- Los datos del editor se buscan en su carpeta de trabajo, nunca en `${CLAUDE_PLUGIN_ROOT}`. Este solo sirve para localizar los scripts, y va entrecomillado (las rutas locales tienen espacios).
+- Todo hook llega con pruebas ejecutables de rutas que deben pasar en silencio y rutas que deben preguntar, y no se da por bueno hasta verlo en una sesión real.
 
 ## 9. Verificación (no hay suite de tests automatizada)
 

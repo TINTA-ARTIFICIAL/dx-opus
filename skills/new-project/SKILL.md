@@ -17,7 +17,8 @@ Crea la estructura inicial de un proyecto nuevo D-X-OPUS: carpeta raíz del
 proyecto, las subcarpetas estándar y `PROJECT_CONFIG.md`. Sustituye, para
 proyectos creados a través del plugin, al flujo antiguo de
 `tools/TOOL_CREATE_PROJECT.gs` (Apps Script + Drive) — este skill trabaja
-sobre el sistema de archivos local del entorno del plugin, no llama a la
+sobre la carpeta de trabajo del editor (nunca dentro del directorio del
+plugin, que una actualización reemplaza), no llama a la
 API de Google Drive. La sincronización/colaboración vía Drive queda
 diferida (no es responsabilidad de este skill).
 
@@ -76,8 +77,10 @@ No avances al PASO 2 sin tener ambos valores confirmados por el editor.
 
 ### PASO 2: Crear la carpeta raíz del proyecto
 
-Crea el directorio `projects/{project_code}_{project_name}/` en el
-sistema de archivos local del plugin. No uses la API de Google Drive ni
+Crea el directorio `projects/{project_code}_{project_name}/` en la carpeta
+de trabajo del editor. **Nunca** dentro de `${CLAUDE_PLUGIN_ROOT}`: una
+actualización del plugin lo borraría. Si no hay carpeta de trabajo
+conectada, pídela antes de crear nada. No uses la API de Google Drive ni
 ningún mecanismo de colaboración remota (decisión de Sprint 5: el
 mecanismo de colaboración/Drive se revisa más adelante, fuera del alcance
 de este skill).
